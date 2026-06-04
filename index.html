@@ -30,6 +30,7 @@
             --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
             --shadow-gold: 0 0 20px rgba(196, 154, 108, 0.2);
+            --whatsapp-green: #25D366;
         }
 
         * {
@@ -145,6 +146,42 @@
         }
         .menu-toggle:hover {
             color: var(--gold);
+        }
+
+        /* ============ WHATSAPP FLOATING BUTTON ============ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            z-index: 998;
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+            color: #fff;
+        }
+
+        @media (max-width: 480px) {
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                left: 20px;
+            }
         }
 
         /* ============ HERO SLIDER ============ */
@@ -418,7 +455,7 @@
             transform: translate(-50%, -50%) scale(1);
         }
 
-        /* ============ LIGHTBOX ============ */
+        /* ============ LIGHTBOX (مع التنقل) ============ */
         .lightbox {
             display: none;
             position: fixed;
@@ -520,6 +557,55 @@
         .lightbox-placeholder i {
             font-size: 3rem;
             color: var(--gold);
+        }
+
+        /* أزرار التنقل داخل Lightbox */
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(196,154,108,0.4);
+            color: var(--gold);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all var(--transition);
+            z-index: 11;
+            backdrop-filter: blur(4px);
+        }
+
+        .lightbox-nav:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: var(--shadow-gold);
+        }
+
+        .lightbox-nav.prev {
+            right: 20px;
+        }
+
+        .lightbox-nav.next {
+            left: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .lightbox-nav.prev {
+                right: 10px;
+            }
+            .lightbox-nav.next {
+                left: 10px;
+            }
         }
 
         /* ============ CONTACT ============ */
@@ -705,6 +791,15 @@
 </head>
 <body>
 
+    <!-- ==================== زر واتساب العائم ==================== -->
+    <a href="https://wa.me/967773454577?text=مرحباً، أود الاستفسار عن الغرف والإقامة في فندق ماريوت تعز" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="whatsapp-float" 
+       aria-label="تواصل عبر الواتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
         <div class="container">
@@ -716,7 +811,7 @@
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" class="active">الرئيسية</a></li>
-                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#gallery">الغرف واماكن الراحة</a></li>
                 <li><a href="#contact">اتصال</a></li>
             </ul>
         </div>
@@ -734,9 +829,9 @@
         </div>
     </section>
 
-    <!-- GALLERY SECTION -->
+    <!-- GALLERY SECTION (الغرف واماكن الراحة) -->
     <section class="section" id="gallery">
-        <h2 class="section-title">معرض الصور</h2>
+        <h2 class="section-title">الغرف واماكن الراحة</h2>
         <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
@@ -779,9 +874,19 @@
         <p>© 2025 جميع الحقوق محفوظة. فندق ماريوت تعز - اليمن</p>
     </footer>
 
-    <!-- LIGHTBOX -->
+    <!-- LIGHTBOX مع أزرار التنقل -->
     <div class="lightbox" id="lightbox">
         <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+        
+        <!-- زر التنقل السابق -->
+        <button class="lightbox-nav prev" id="lightboxPrev" aria-label="الصورة السابقة">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <!-- زر التنقل التالي -->
+        <button class="lightbox-nav next" id="lightboxNext" aria-label="الصورة التالية">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
         <div class="lightbox-img-container" id="lightboxImgContainer">
             <img src="" alt="صورة مكبرة" class="lightbox-img" id="lightboxImg">
             <div class="lightbox-loader" id="lightboxLoader">
@@ -802,8 +907,14 @@
             // الترتيب المطلوب للسلايدر
             const sliderOrder = [19, 2, 4, 10, 11, 12, 13, 14, 15, 16, 17, 18];
             const totalImages = 19;
+            
+            // مصفوفة جميع أسماء الصور (للاستخدام في Lightbox والتنقل)
+            const allImages = [];
+            for (let i = 1; i <= totalImages; i++) {
+                allImages.push(i + 'IMG.jpg');
+            }
 
-            // ============ بناء سلايدر Hero مع لودر لكل صورة ============
+            // ============ بناء سلايدر Hero ============
             const swiperWrapper = document.getElementById('swiperWrapper');
             sliderOrder.forEach(num => {
                 const imgName = num + 'IMG.jpg';
@@ -825,7 +936,6 @@
                 swiperWrapper.appendChild(slide);
             });
 
-            // تفعيل الـ Swiper بعد بناء الشرائح
             const swiper = new Swiper('.swiper-hero', {
                 loop: true,
                 autoplay: {
@@ -860,7 +970,6 @@
             document.querySelectorAll('.swiper-slide .slide-image').forEach(img => {
                 const loader = img.parentElement.querySelector('.slide-loader');
                 if (img.complete && img.naturalWidth > 0) {
-                    // محملة مسبقاً
                     img.classList.add('loaded');
                     if (loader) loader.classList.add('hidden');
                 } else {
@@ -869,7 +978,6 @@
                         if (loader) loader.classList.add('hidden');
                     };
                     img.onerror = () => {
-                        // في حالة الخطأ نترك اللودر يظهر (يمكن إظهار بديل)
                         if (loader) loader.innerHTML = '<i class="fa-regular fa-image" style="font-size:2rem; color:#c49a6c;"></i><span>الصورة لم ترفع بعد</span>';
                     };
                 }
@@ -912,13 +1020,13 @@
                 });
             });
 
-            // ============ بناء معرض الصور مع لودر ============
+            // ============ بناء معرض الصور (الغرف واماكن الراحة) ============
             const galleryGrid = document.getElementById('galleryGrid');
-            for (let i = 1; i <= totalImages; i++) {
-                const imgName = i + 'IMG.jpg';
+            allImages.forEach((imgName, index) => {
                 const item = document.createElement('div');
                 item.className = 'gallery-item';
                 item.setAttribute('data-img', imgName);
+                item.setAttribute('data-index', index);
                 item.innerHTML = `
                     <div class="gallery-loader">
                         <div class="spinner"></div>
@@ -934,42 +1042,52 @@
                     loader.classList.add('hidden');
                 };
                 img.onerror = () => {
-                    // صورة بديلة
                     img.src = 'data:image/svg+xml,' + encodeURIComponent(
                         '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect fill="#1a1d22" width="400" height="300"/><text fill="#c49a6c" font-family="Tajawal,sans-serif" font-size="18" x="50%" y="45%" text-anchor="middle" dominant-baseline="middle">الصورة لم ترفع بعد</text><text fill="#888" font-family="Tajawal,sans-serif" font-size="13" x="50%" y="58%" text-anchor="middle" dominant-baseline="middle">' + imgName + '</text></svg>');
                     img.classList.add('loaded');
                     loader.classList.add('hidden');
                 };
-                // إذا كانت الصورة محملة مسبقاً
                 if (img.complete && img.naturalWidth > 0) {
                     img.classList.add('loaded');
                     loader.classList.add('hidden');
                 }
                 galleryGrid.appendChild(item);
-            }
+            });
 
-            // ============ Lightbox ============
+            // ============ Lightbox مع التنقل ============
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightboxImg');
             const lightboxLoader = document.getElementById('lightboxLoader');
             const lightboxPlaceholder = document.getElementById('lightboxPlaceholder');
             const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+            const lightboxNext = document.getElementById('lightboxNext');
 
+            let currentIndex = 0; // الفهرس الحالي في allImages
+
+            // فتح Lightbox عند النقر على صورة المعرض
             galleryGrid.addEventListener('click', function(e) {
                 const galleryItem = e.target.closest('.gallery-item');
                 if (!galleryItem) return;
-                const imgName = galleryItem.getAttribute('data-img');
-                openLightbox(imgName);
+                const index = parseInt(galleryItem.getAttribute('data-index'), 10);
+                openLightboxAtIndex(index);
             });
 
-            function openLightbox(imgSrc) {
+            function openLightboxAtIndex(index) {
+                currentIndex = index;
+                const imgSrc = allImages[currentIndex];
+                loadLightboxImage(imgSrc);
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function loadLightboxImage(imgSrc) {
+                // إعادة تعيين الحالة
                 lightboxImg.classList.remove('loaded');
                 lightboxImg.src = '';
                 lightboxLoader.style.display = 'flex';
                 lightboxPlaceholder.style.display = 'none';
                 lightboxImg.style.display = 'none';
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
 
                 const testImg = new Image();
                 let timeout = setTimeout(() => {
@@ -1004,6 +1122,43 @@
                 testImg.src = imgSrc;
             }
 
+            function navigateLightbox(direction) {
+                // منع التنقل إذا كان Lightbox غير مفتوح
+                if (!lightbox.classList.contains('active')) return;
+                
+                currentIndex += direction;
+                if (currentIndex < 0) currentIndex = allImages.length - 1;
+                if (currentIndex >= allImages.length) currentIndex = 0;
+                
+                const imgSrc = allImages[currentIndex];
+                loadLightboxImage(imgSrc);
+            }
+
+            // أحداث الأزرار
+            lightboxPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigateLightbox(-1);
+            });
+
+            lightboxNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navigateLightbox(1);
+            });
+
+            // دعم لوحة المفاتيح (الأسهم)
+            document.addEventListener('keydown', function(e) {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    navigateLightbox(-1); // لأن الاتجاه RTL، السهم الأيمن يذهب للسابق
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    navigateLightbox(1);  // السهم الأيسر يذهب للتالي
+                } else if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+
             function closeLightbox() {
                 lightbox.classList.remove('active');
                 document.body.style.overflow = '';
@@ -1018,11 +1173,7 @@
             lightbox.addEventListener('click', function(e) {
                 if (e.target === lightbox) closeLightbox();
             });
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
-            });
 
-            window.dispatchEvent(new Event('scroll'));
         })();
     </script>
 
@@ -1035,4 +1186,4 @@
     ============================================
     -->
 </body>
-                </html>
+    </html>
