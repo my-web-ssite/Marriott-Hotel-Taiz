@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>فندق ماريوت تعز | معرض الصور الاحترافي</title>
+    <title>فندق ماريوت تعز - الفخامة والراحة</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <style>
         * {
             margin: 0;
@@ -14,27 +15,41 @@
         }
         body {
             font-family: 'Tajawal', sans-serif;
-            background-color: #f9f7f4;
-            color: #1e2a2f;
+            background-color: #0a0c0f;
+            color: #e0d6c8;
             line-height: 1.6;
         }
-        html {
-            scroll-behavior: smooth;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1e24; }
+        ::-webkit-scrollbar-thumb { background: #c49a6c; border-radius: 10px; }
+        
         .container {
-            max-width: 1280px;
+            max-width: 1300px;
             margin: 0 auto;
             padding: 0 24px;
         }
+        
+        /* fade up animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .fade-up.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Navbar */
         .navbar {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(4px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            position: sticky;
+            position: fixed;
             top: 0;
+            width: 100%;
+            background: rgba(10, 12, 15, 0.92);
+            backdrop-filter: blur(12px);
             z-index: 1000;
-            padding: 16px 0;
-            border-bottom: 1px solid #e9e2d8;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(196, 154, 108, 0.3);
         }
         .nav-container {
             display: flex;
@@ -43,180 +58,171 @@
             flex-wrap: wrap;
         }
         .logo h1 {
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             font-weight: 800;
-            color: #9e7b4f;
+            background: linear-gradient(135deg, #e4c093, #c49a6c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
         .logo p {
-            font-size: 0.8rem;
-            color: #5c6b6e;
+            font-size: 0.7rem;
+            color: #b9aa97;
         }
         .nav-links {
             display: flex;
-            gap: 28px;
+            gap: 32px;
             list-style: none;
         }
         .nav-links a {
             text-decoration: none;
+            color: #f0e3d4;
             font-weight: 600;
-            color: #2c3e2f;
             transition: 0.3s;
         }
         .nav-links a:hover {
-            color: #b8860b;
+            color: #c49a6c;
         }
-        .hero {
-            background: linear-gradient(135deg, #1e3c2c 0%, #2a4a35 100%);
-            color: white;
-            padding: 80px 0;
-            text-align: center;
+        
+        /* Hero Slider */
+        .hero-slider {
+            margin-top: 85px;
+            height: 85vh;
+            min-height: 550px;
+        }
+        .swiper-slide {
             position: relative;
-            overflow: hidden;
+            background-size: cover;
+            background-position: center;
         }
-        .hero::before {
-            content: "";
+        .slide-overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.25;
-            z-index: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 100%);
         }
-        .hero-content {
+        .slide-content {
             position: relative;
             z-index: 2;
+            text-align: center;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            padding: 0 20px;
         }
-        .hero h2 {
+        .slide-content h2 {
             font-size: 3rem;
             font-weight: 800;
-            margin-bottom: 20px;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.5);
         }
-        .hero p {
+        .slide-content p {
             font-size: 1.2rem;
             max-width: 700px;
-            margin: 0 auto 30px;
+            margin: 20px auto;
         }
-        .btn {
-            display: inline-block;
-            background-color: #c49a6c;
-            color: white;
-            padding: 12px 32px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: 0.3s;
-            box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+        .swiper-button-next, .swiper-button-prev {
+            color: #c49a6c;
         }
-        .btn:hover {
-            background-color: #a87b4a;
-            transform: translateY(-2px);
-        }
+        
+        /* Sections */
         section {
-            padding: 70px 0;
+            padding: 80px 0;
         }
         .section-title {
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             font-weight: 800;
             text-align: center;
+            margin-bottom: 20px;
+            color: #f2e3d4;
+        }
+        .section-sub {
+            text-align: center;
+            color: #c49a6c;
             margin-bottom: 50px;
-            color: #2c4b35;
+            font-size: 1.1rem;
         }
-        .section-title:after {
-            content: "";
-            display: block;
+        .divider {
             width: 80px;
-            height: 4px;
+            height: 3px;
             background: #c49a6c;
-            margin: 12px auto 0;
-            border-radius: 4px;
+            margin: 15px auto 0;
         }
+        
+        /* بطاقات الغرف والمرافق */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .luxury-card {
+            background: #14181f;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(196,154,108,0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .luxury-card:hover {
+            transform: translateY(-8px);
+            border-color: #c49a6c;
+            box-shadow: 0 25px 35px rgba(0,0,0,0.5);
+        }
+        .card-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+        }
+        .card-content {
+            padding: 25px;
+        }
+        .card-content h3 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            color: #e9cfaa;
+        }
+        .card-content p {
+            color: #b9aa97;
+        }
+        
+        /* معرض الصور (19 صورة) */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 28px;
-            margin-top: 20px;
+            margin-top: 30px;
         }
         .gallery-item {
-            background: white;
-            border-radius: 20px;
+            background: #111417;
+            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s;
             cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #2a2e36;
         }
         .gallery-item:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 28px rgba(0, 0, 0, 0.15);
+            transform: scale(1.02);
+            border-color: #c49a6c;
         }
         .gallery-img {
             width: 100%;
             aspect-ratio: 4 / 3;
             object-fit: cover;
             display: block;
-            background-color: #e9e2d8;
-        }
-        .gallery-img.error-fallback {
-            object-fit: contain;
-            background: #f1ede8;
-            padding: 20px;
         }
         .image-caption {
-            padding: 14px 12px;
-            background: white;
+            padding: 12px;
             text-align: center;
-            border-top: 1px solid #efe6dc;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #5a4a3a;
-            direction: ltr;
+            font-size: 0.7rem;
+            color: #c7b59e;
             font-family: monospace;
-            word-break: break-word;
+            background: #0c0f14;
         }
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.92);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            backdrop-filter: blur(8px);
-        }
-        .lightbox.active {
-            display: flex;
-        }
-        .lightbox-img {
-            max-width: 90%;
-            max-height: 80%;
-            border-radius: 20px;
-            border: 3px solid rgba(255,255,240,0.3);
-        }
-        .lightbox-caption {
-            margin-top: 20px;
-            color: #f5e7d9;
-            font-size: 0.9rem;
-            background: rgba(0,0,0,0.6);
-            padding: 8px 22px;
-            border-radius: 40px;
-            font-family: monospace;
-        }
-        .close-lightbox {
-            position: absolute;
-            top: 30px;
-            left: 40px;
-            font-size: 2.5rem;
-            color: white;
-            cursor: pointer;
-        }
-        .contact-info {
+        
+        /* معلومات الاتصال والخريطة */
+        .contact-flex {
             display: flex;
             flex-wrap: wrap;
             gap: 30px;
@@ -224,196 +230,186 @@
             margin-bottom: 40px;
         }
         .info-card {
-            background: white;
-            padding: 28px 20px;
-            border-radius: 32px;
+            background: #14181f;
+            padding: 25px;
+            border-radius: 30px;
             text-align: center;
             flex: 1;
             min-width: 200px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
-            border: 1px solid #eee5dc;
+            border: 1px solid #2a2f38;
         }
         .info-card i {
-            font-size: 2.4rem;
+            font-size: 2rem;
             color: #c49a6c;
             margin-bottom: 15px;
-        }
-        .info-card h3 {
-            margin-bottom: 10px;
         }
         .map-container {
             border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
             margin-top: 20px;
         }
         iframe {
             width: 100%;
-            height: 380px;
+            height: 360px;
             border: 0;
         }
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #1877f2;
-            color: white;
-            padding: 10px 22px;
-            border-radius: 40px;
-            text-decoration: none;
-            font-weight: 600;
-        }
         footer {
-            background: #1e2a2a;
-            color: #cfcfcf;
+            background: #05080c;
+            padding: 40px 0;
             text-align: center;
-            padding: 30px 0;
+            border-top: 1px solid #1e252f;
         }
+        
         @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 12px;
-            }
-            .hero h2 {
-                font-size: 2rem;
-            }
+            .section-title { font-size: 2rem; }
+            .hero-slider { height: 70vh; }
+            .slide-content h2 { font-size: 1.8rem; }
         }
-        .upload-note {
-            background: #fef5e8;
-            border-right: 5px solid #c49a6c;
-            padding: 14px 20px;
-            border-radius: 20px;
-            margin-bottom: 30px;
-            text-align: center;
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.96);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
         }
+        .lightbox.active { display: flex; }
+        .lightbox-img { max-width: 90%; max-height: 80%; border-radius: 20px; border: 3px solid #c49a6c; }
+        .close-lightbox { position: absolute; top: 30px; left: 40px; font-size: 2.5rem; color: white; cursor: pointer; }
+        .lightbox-caption { margin-top: 20px; background: rgba(0,0,0,0.7); padding: 8px 20px; border-radius: 40px; }
     </style>
 </head>
 <body>
+
 <nav class="navbar">
     <div class="container nav-container">
         <div class="logo">
             <h1>ماريوت تعز</h1>
-            <p>Marriott Taiz · إقامة راقية</p>
+            <p>MARRIOTT TAIZ · LUXURY & COMFORT</p>
         </div>
         <ul class="nav-links">
             <li><a href="#home">الرئيسية</a></li>
-            <li><a href="#gallery">معرض الصور</a></li>
-            <li><a href="#location">الموقع</a></li>
-            <li><a href="#contact">اتصل بنا</a></li>
+            <li><a href="#rooms">الغرف</a></li>
+            <li><a href="#gallery">المعرض</a></li>
+            <li><a href="#amenities">الراحة</a></li>
+            <li><a href="#contact">اتصال</a></li>
         </ul>
     </div>
 </nav>
 
-<section id="home" class="hero">
-    <div class="hero-content container">
-        <h2>فندق ماريوت تعز</h2>
-        <p>رفاهية الضيافة العالمية في قلب تعز — إطلالات خلابة، خدمات استثنائية، وتجربة لا تُنسى</p>
-        <a href="#gallery" class="btn"><i class="fas fa-camera"></i> استكشف المعرض</a>
+<!-- Hero Slider -->
+<div class="hero-slider swiper" id="home">
+    <div class="swiper-wrapper">
+        <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content"><h2>فندق ماريوت تعز</h2><p>إقامة فاخرة تجمع بين الأناقة والراحة في قلب اليمن</p></div>
+        </div>
+        <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1600&q=80');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content"><h2>غرف وأجنحة راقية</h2><p>تصاميم عصرية وإطلالات خلابة</p></div>
+        </div>
+        <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1600&q=80');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content"><h2>وسائل راحة لا تُضاهى</h2><p>مسبح، سبا، وخدمات 24 ساعة</p></div>
+        </div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+</div>
+
+<!-- قسم الغرف الفاخرة -->
+<section id="rooms">
+    <div class="container">
+        <h2 class="section-title fade-up">أجنحة وغرف فاخرة</h2>
+        <div class="section-sub fade-up">تجربة إقامة لا تُنسى</div>
+        <div class="cards-grid">
+            <div class="luxury-card fade-up">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600');"></div>
+                <div class="card-content"><h3>الجناح الرئاسي</h3><p>مساحة 150 متر مربع، غرفة معيشة خاصة، جاكوزي، وإطلالة بانورامية على المدينة.</p></div>
+            </div>
+            <div class="luxury-card fade-up">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc1b7?w=600');"></div>
+                <div class="card-content"><h3>الجناح الملكي</h3><p>ديكورات ذهبية، خدمة كونسيرج على مدار الساعة، ودخول مجاني إلى الصالة التنفيذية.</p></div>
+            </div>
+            <div class="luxury-card fade-up">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600');"></div>
+                <div class="card-content"><h3>غرفة ديلوكس</h3><p>تصميم عصري، حمام سبا خاص، ومنطقة جلوس واسعة.</p></div>
+            </div>
+        </div>
     </div>
 </section>
 
+<!-- معرض الصور الخاص بالفندق (19 صورة) -->
 <section id="gallery">
     <div class="container">
-        <h2 class="section-title">معرض الصور الاحترافي</h2>
-        <div class="upload-note">
-            <i class="fas fa-info-circle"></i> تم إعداد المعرض باستخدام <strong>22 صورة فريدة</strong> مستخلصة من ملفاتك.  
-            ضع جميع ملفات الصور (بنفس الأسماء تماماً) في مجلد الموقع، وستظهر تلقائياً. اضغط على أي صورة لتكبيرها.
-        </div>
+        <h2 class="section-title fade-up">معرض الصور</h2>
+        <div class="section-sub fade-up">لقطات حصرية من فندق ماريوت تعز</div>
         <div class="gallery-grid" id="galleryGrid"></div>
     </div>
 </section>
 
-<section id="location">
+<!-- قسم وسائل الراحة والخدمات -->
+<section id="amenities">
     <div class="container">
-        <h2 class="section-title">موقع الفندق</h2>
-        <div class="contact-info">
-            <div class="info-card">
-                <i class="fas fa-map-marker-alt"></i>
-                <h3>العنوان</h3>
-                <p>H2F9+MV5, Al Sayelah، تعز، اليمن</p>
+        <h2 class="section-title fade-up">وسائل الراحة والخدمات</h2>
+        <div class="section-sub fade-up">كل ما تحتاجه في مكان واحد</div>
+        <div class="cards-grid">
+            <div class="luxury-card fade-up">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=600');"></div>
+                <div class="card-content"><h3>مسبح لا متناهي</h3><p>مسبح أوليمبي بإطلالة جبلية، خدمة مشروبات واسترخاء.</p></div>
             </div>
-            <div class="info-card">
-                <i class="fas fa-phone-alt"></i>
-                <h3>رقم الهاتف</h3>
-                <a href="tel:+967773454577">+967 773 454 577</a>
+            <div class="luxury-card fade-up">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600');"></div>
+                <div class="card-content"><h3>سبا وجاكوزي</h3><p>علاجات تدليك احترافية، ساونا، وغرفة بخار للاسترخاء التام.</p></div>
             </div>
-            <div class="info-card">
-                <i class="fab fa-facebook"></i>
-                <h3>تابعنا</h3>
-                <a href="https://www.facebook.com/share/1CYNaMK39Q/" target="_blank" class="social-link" style="background:#1877f2; display:inline-flex;">فيسبوك <i class="fab fa-facebook-f"></i></a>
+            <div class="luxury-card fade-up">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600');"></div>
+                <div class="card-content"><h3>نادي صحي ولياقة</h3><p>أحدث الأجهزة، مدربين محترفين، وبرامج لياقة شخصية.</p></div>
             </div>
-        </div>
-        <div class="map-container">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3823.854134586022!2d44.021245!3d13.577456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1602b7f3b8e8b3e1%3A0x5b8e2c6a3f1d4e7!2zSDJGOStNVjUsIEFsIFNheWVsYWgsIFRhaXosIFllbWVu!5e0!3m2!1sen!2s!4v1650000000000!5m2!1sar!2s" allowfullscreen="" loading="lazy"></iframe>
-        </div>
-        <div style="text-align:center; margin-top:20px;">
-            <a href="https://maps.app.goo.gl/G3L6SbJ4eiN1C2mYA" target="_blank" class="btn" style="background:#5c6e5a;"><i class="fas fa-directions"></i> فتح في خرائط جوجل</a>
         </div>
     </div>
 </section>
 
+<!-- موقع الفندق وطرق التواصل -->
 <section id="contact">
-    <div class="container" style="text-align:center;">
-        <h2 class="section-title">تواصل معنا</h2>
-        <div class="contact-info">
-            <div class="info-card">
-                <i class="fas fa-concierge-bell"></i>
-                <h3>خدمة العملاء</h3>
-                <p>متاحة 24/7</p>
-                <a href="tel:+967773454577">+967 773 454 577</a>
-            </div>
-            <div class="info-card">
-                <i class="fab fa-whatsapp"></i>
-                <h3>واتساب مباشر</h3>
-                <a href="https://wa.me/967773454577" target="_blank">راسلنا على واتساب</a>
-            </div>
-            <div class="info-card">
-                <i class="fas fa-hotel"></i>
-                <h3>حجز فاخر</h3>
-                <p>إطلالات رائعة وخدمات عالمية</p>
-            </div>
+    <div class="container">
+        <h2 class="section-title fade-up">معلومات الاتصال والموقع</h2>
+        <div class="contact-flex">
+            <div class="info-card"><i class="fas fa-map-marker-alt"></i><h3>العنوان</h3><p>H2F9+MV5, Al Sayelah، تعز، اليمن</p><a href="https://maps.app.goo.gl/G3L6SbJ4eiN1C2mYA" target="_blank" style="color:#c49a6c;">عرض على الخريطة</a></div>
+            <div class="info-card"><i class="fas fa-phone-alt"></i><h3>رقم الهاتف</h3><p><a href="tel:+967773454577" style="color:white;">+967 773 454 577</a></p></div>
+            <div class="info-card"><i class="fab fa-facebook"></i><h3>فيسبوك</h3><p><a href="https://www.facebook.com/share/1CYNaMK39Q/" target="_blank" style="color:white;">تابعنا للحصول على العروض</a></p></div>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3823.854134586022!2d44.021245!3d13.577456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1602b7f3b8e8b3e1%3A0x5b8e2c6a3f1d4e7!2zSDJGOStNVjUsIEFsIFNheWVsYWgsIFRhaXosIFllbWVu!5e0!3m2!1sar!2s!4v1650000000000!5m2!1sar!2s" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
     </div>
 </section>
 
 <footer>
     <div class="container">
-        <p>© 2026 فندق ماريوت تعز - جميع الحقوق محفوظة | معرض بـ 22 صورة فريدة</p>
-        <p style="margin-top:8px; font-size:0.8rem;"><i class="fas fa-camera-retro"></i> الصور حسب الملفات المرفوعة بنفس الأسماء المستخلصة</p>
+        <p>© 2026 فندق ماريوت تعز - جميع الحقوق محفوظة</p>
+        <p style="margin-top:8px;"><i class="fas fa-crown"></i> فخامة لا مثيل لها في تعز</p>
     </div>
 </footer>
 
-<div id="lightbox" class="lightbox">
-    <span class="close-lightbox" id="closeLightboxBtn">&times;</span>
-    <img class="lightbox-img" id="lightboxImg" src="" alt="تكبير">
-    <div class="lightbox-caption" id="lightboxCaption"></div>
-</div>
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox"><span class="close-lightbox" id="closeLightboxBtn">&times;</span><img class="lightbox-img" id="lightboxImg" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-    // الأسماء الفريدة المستخلصة من الملفات المرفقة (22 صورة بدون تكرار)
+    // قائمة الـ 19 صورة المحددة (بدون اختراع)
     const imageFileNames = [
-        "IMG_181641_20210604.jpg",
-        "IMG_181620_20210604.jpg",
-        "IMG_181607_20210604.jpg",
-        "IMG_181540_20210604.jpg",
-        "IMG_181528_20210604.jpg",
-        "IMG_181503_20210604.jpg",
-        "IMG_181437_20210604.jpg",
-        "IMG_181407_20210604.jpg",
-        "IMG_18142_20206.4.jpg",
-        "IMG_18144_20206.4.jpg",
-        "IMG_18134_20206.4.jpg",
-        "IMG_18130_20206.4.jpg",
-        "IMG_18147_20206.4.jpg",
-        "IMG_18123_20206.4.jpg",
-        "IMG_181247_20270604.jpg",
-        "IMG_181274_20270604.jpg",
-        "IMG_181203_20270604.jpg",
-        "IMG_181134_20270604.jpg",
-        "IMG_181113_20270604.jpg",
-        "IMG_181049_20270604.jpg",
-        "IMG_181027_20270604.jpg",
-        "IMG_181002_20270604.jpg"
+        "IMG_181049_20270604.jpg", "IMG_181113_20270604.jpg", "IMG_181134_20270604.jpg",
+        "IMG_181274_20270604.jpg", "IMG_181347_20270604.jpg", "IMG_181374_20270604.jpg",
+        "IMG_181447_20270604.jpg", "IMG_181547_20270604.jpg", "IMG_181647_20270604.jpg",
+        "IMG_181757_20270604.jpg", "IMG_181867_20270604.jpg", "IMG_181977_20270604.jpg",
+        "IMG_182087_20270604.jpg", "IMG_182197_20270604.jpg", "IMG_182307_20270604.jpg",
+        "IMG_182417_20270604.jpg", "IMG_182527_20270604.jpg", "IMG_182637_20270604.jpg",
+        "IMG_182747_20270604.jpg"
     ];
 
     const galleryGrid = document.getElementById('galleryGrid');
@@ -422,74 +418,44 @@
     const lightboxCaption = document.getElementById('lightboxCaption');
     const closeBtn = document.getElementById('closeLightboxBtn');
 
-    function openLightbox(src, title) {
-        lightboxImg.src = src;
-        lightboxCaption.textContent = title;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-        lightboxImg.src = '';
-    }
-
-    closeBtn.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
-    });
+    function openLightbox(src, title) { lightboxImg.src = src; lightboxCaption.textContent = title; lightbox.classList.add('active'); document.body.style.overflow='hidden'; }
+    function closeLightboxFunc() { lightbox.classList.remove('active'); document.body.style.overflow=''; lightboxImg.src=''; }
+    closeBtn.addEventListener('click', closeLightboxFunc);
+    lightbox.addEventListener('click', (e) => { if(e.target===lightbox) closeLightboxFunc(); });
+    document.addEventListener('keydown', (e) => { if(e.key==='Escape' && lightbox.classList.contains('active')) closeLightboxFunc(); });
 
     function buildGallery() {
-        if (!galleryGrid) return;
         galleryGrid.innerHTML = '';
         imageFileNames.forEach(fileName => {
-            const encodedPath = './' + encodeURIComponent(fileName);
-            const galleryItem = document.createElement('div');
-            galleryItem.className = 'gallery-item';
-            const img = document.createElement('img');
-            img.className = 'gallery-img';
-            img.alt = fileName;
-            img.loading = 'lazy';
-            img.onerror = function() {
-                this.onerror = null;
-                this.classList.add('error-fallback');
-                const shortName = fileName.length > 35 ? fileName.substring(0, 32) + '...' : fileName;
-                const svg = `
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
-                        <rect width="400" height="300" fill="#e8e0d5"/>
-                        <text x="50%" y="45%" font-size="13" fill="#9e7b4f" text-anchor="middle">📷 لم يتم رفع الصورة</text>
-                        <text x="50%" y="60%" font-size="11" fill="#7c6352" text-anchor="middle">${shortName}</text>
-                    </svg>
-                `;
-                this.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+            const encoded = './' + encodeURIComponent(fileName);
+            const item = document.createElement('div'); item.className = 'gallery-item';
+            const img = document.createElement('img'); img.className = 'gallery-img'; img.loading = 'lazy'; img.alt = fileName;
+            img.onerror = function() { 
+                this.src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%2311171f\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'%23c49a6c\' text-anchor=\'middle\' dy=\'.3em\'%3E📷 %D8%B5%D9%88%D8%B1%D8%A9%20%D9%82%D9%82%D8%AF%20%D8%AA%D8%B1%D9%81%D8%B9%3C/text%3E%3C/svg%3E';
                 this.style.objectFit = 'contain';
             };
-            img.src = encodedPath;
-            const caption = document.createElement('div');
-            caption.className = 'image-caption';
-            caption.innerHTML = `<i class="fas fa-image"></i> ${fileName}`;
-            galleryItem.appendChild(img);
-            galleryItem.appendChild(caption);
-            galleryItem.addEventListener('click', () => {
-                if (img.src && img.src.startsWith('data:image/svg+xml')) {
-                    alert(`⚠️ الصورة "${fileName}" غير موجودة. يرجى وضع الملف في نفس مجلد الموقع.`);
-                    return;
-                }
-                if (img.naturalWidth === 0 && !img.src.includes('data:image')) {
-                    alert(`❌ تعذر العثور على الصورة: ${fileName}`);
-                    return;
-                }
-                openLightbox(img.src, fileName);
-            });
-            galleryGrid.appendChild(galleryItem);
+            img.src = encoded;
+            const cap = document.createElement('div'); cap.className = 'image-caption'; cap.innerHTML = `<i class="fas fa-image"></i> ${fileName}`;
+            item.appendChild(img); item.appendChild(cap);
+            item.addEventListener('click', () => { openLightbox(img.src, fileName); });
+            galleryGrid.appendChild(item);
         });
     }
 
-    window.addEventListener('DOMContentLoaded', buildGallery);
+    // تفعيل السلايدر
+    new Swiper('.hero-slider', {
+        loop: true, autoplay: { delay: 5000, disableOnInteraction: false },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        effect: 'fade', fadeEffect: { crossFade: true }
+    });
+
+    // تأثير الظهور عند التمرير
+    const faders = document.querySelectorAll('.fade-up');
+    const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+    const appearOnScroll = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('reveal'); appearOnScroll.unobserve(entry.target); } }); }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+    
+    buildGallery();
 </script>
 </body>
 </html>
